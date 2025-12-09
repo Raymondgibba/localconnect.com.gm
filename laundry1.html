@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Laundry Services</title>
+  <link rel="stylesheet" href="laundry.css">
+</head>
+<body>
+
+  <nav class="navbar">
+  <div class="logo">
+    <span class="green">Local</span><span class="blue">Connect</span>
+  </div>
+
+  <div class="hamburger">
+    <span></span>
+    <span></span>
+    <span></span>
+  </div>
+
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="#providers">Providers</a></li>
+    <li><a href="#pricing">Pricing</a></li>
+    <li><a href="index.html#faq">FAQ</a></li>
+    <li><a href="#contact" class="btn-nav">Book Now</a></li>
+  </ul>
+</nav>
+
+
+  <header>
+    <h1>Laundry Services</h1>
+    <p>Select a trusted provider near you</p>
+    <div class="header-image">
+    <img src="assets/laundry background.jpg" alt="Laundry">
+  </div>
+  </header>
+<section class="instructions">
+  <h2>How to Get Started</h2>
+  <div class="steps-container">
+    <div class="step">
+      <span class="step-number">1</span>
+      <p>Browse through the list of trusted laundry providers below.</p>
+    </div>
+    <div class="step">
+      <span class="step-number">2</span>
+      <p>Click “View Details” on the provider you like to see more information.</p>
+    </div>
+    <div class="step">
+      <span class="step-number">3</span>
+      <p>Follow the instructions on the provider page to book your laundry service.</p>
+    </div>
+  </div>
+</section>
+
+  <section class="providers-container" id="providers">
+
+    <!-- Provider 1 -->
+    <div class="provider-card">
+      <img src="assets/selina blue.png" class="profile-pic" alt="Selina Laundry">
+      <h3>Selina Laundry</h3>
+      <p class="short-info">Fast, clean & professional laundry care.</p>
+      <a href="selina.html" class="details-btn">View Details</a>
+    </div>
+
+    <!-- Provider 2 -->
+    <div class="provider-card">
+      <img src="assets/selina blue.png" class="profile-pic" alt="FreshWave Laundry">
+      <h3>FreshWave Laundry</h3>
+      <p class="short-info">Affordable dry cleaning & ironing services.</p>
+      <a href="freshwave.html" class="details-btn">View Details</a>
+    </div>
+
+    <!-- Provider 3 -->
+    <div class="provider-card">
+      <img src="assets/selina blue.png" class="profile-pic" alt="Quick Wash Centre">
+      <h3>Quick Wash Centre</h3>
+      <p class="short-info">Quick and reliable washing & folding.</p>
+      <a href="quickwash.html" class="details-btn">View Details</a>
+    </div>
+
+    <!-- Provider 4 -->
+    <div class="provider-card">
+      <img src="assets/selina blue.png" class="profile-pic" alt="UltraClean Laundry">
+      <h3>UltraClean Laundry</h3>
+      <p class="short-info">Premium care for delicate and heavy clothes.</p>
+      <a href="ultraclean.html" class="details-btn">View Details</a>
+    </div>
+  </section>
+
+  <!-- Footer -->
+<footer class="footer" id="footer">
+  © 2025 LocalConnect. All rights reserved.
+</footer>
+
+  <script>
+ const hamburger = document.querySelector(".hamburger");
+const navLinks = document.querySelector(".nav-links");
+const navItems = document.querySelectorAll(".nav-links li a");
+
+// Toggle menu
+hamburger.addEventListener("click", () => {
+  hamburger.classList.toggle("active"); // animate hamburger
+  navLinks.classList.toggle("active");  // slide menu
+});
+
+// Close menu when link clicked
+navItems.forEach(link => {
+  link.addEventListener("click", () => {
+    hamburger.classList.remove("active");
+    navLinks.classList.remove("active");
+  });
+});
+
+</script>
+
+
+</body>
+</html>

@@ -1,0 +1,253 @@
+/* details.css — Modern Black Glass theme (A)
+   - Glass cards, neon-blue highlights
+   - Responsive and accessible
+   - Uses .theme-dark / .theme-light classes on <html>
+*/
+
+/* -----------------------------------------
+   Root variables (light default; dark overrides below)
+   ----------------------------------------- */
+:root{
+  --bg: #f7f9fb;
+  --panel: rgba(255,255,255,0.75);
+  --text: #0b1720;
+  --muted: #5b6b76;
+  --accent: #00bfff;   /* neon-blue highlight */
+  --accent-2: #10B981; /* green accent */
+  --glass-border: rgba(255,255,255,0.35);
+  --glass-shadow: rgba(2,6,23,0.06);
+  --glass-blur: 10px;
+  --glass-radius: 14px;
+  --container-max: 1200px;
+}
+
+/* Dark theme overrides (Modern Black Glass) */
+.theme-dark {
+  --bg: linear-gradient(180deg,#070707,#0b0b0b);
+  --panel: rgba(255,255,255,0.04);
+  --text: #e6eef6;
+  --muted: #99a6b3;
+  --accent: #00bfff;
+  --accent-2: #10B981;
+  --glass-border: rgba(255,255,255,0.06);
+  --glass-shadow: rgba(0,0,0,0.6);
+  --glass-blur: 12px;
+}
+
+/* Force light if theme-light set */
+.theme-light {
+    --bg: #f7f9fb;
+    --panel: rgba(255,255,255,0.75);
+    --text: #0b1720;
+    --muted: #5b6b76;
+    --accent: #00bfff;
+    --accent-2: #10B981;
+    --glass-border: rgba(255,255,255,0.35);
+    --glass-shadow: rgba(2,6,23,0.06);
+    --glass-blur: 10px;
+}
+
+/* Basic reset */
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;
+  font-family:"Poppins",system-ui,-apple-system,Segoe UI,Roboto,"Helvetica Neue",Arial;
+  background: var(--bg);
+  color:var(--text);
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+  line-height:1.45;
+}
+
+/* Container helper */
+.container{
+  width:100%;
+  max-width:var(--container-max);
+  margin:0 auto;
+  padding:0 18px;
+}
+
+/* NAVBAR */
+.navbar{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  padding:14px 0;
+  position:sticky;
+  top:0;
+  backdrop-filter: blur(6px);
+  z-index:60;
+}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none}
+.brand-logo{width:44px;height:44px;border-radius:10px;object-fit:cover}
+.brand-text{font-weight:700;font-size:18px;letter-spacing:0.2px}
+.brand-local{color:var(--accent-2);margin-right:0}
+.brand-connect{color:var(--accent)}
+
+.nav-links{
+  display:flex;
+  gap:18px;
+  list-style:none;
+  align-items:center;
+  margin:0;padding:0;
+}
+.nav-links a{color:var(--text);text-decoration:none;font-weight:600;opacity:.95}
+.nav-links a.btn-outline{
+  padding:8px 12px;border-radius:10px;border:1px solid rgba(120,130,150,0.08);
+}
+
+/* Hamburger */
+.hamburger{
+  display:none;
+  width:42px;height:36px;border-radius:8px;align-items:center;justify-content:center;
+  cursor:pointer;border:none;background:transparent;
+}
+.hamburger span{display:block;height:3px;width:22px;background:var(--text);margin:4px 0;border-radius:3px;transition:transform .25s,opacity .25s,background .25s}
+.hamburger.active span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.hamburger.active span:nth-child(2){opacity:0}
+.hamburger.active span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+
+/* Theme toggle button */
+.theme-toggle{
+  border:none;background:transparent;padding:8px;border-radius:8px;cursor:pointer;margin-right:8px;color:var(--text);
+  font-size:16px;
+}
+
+/* HERO / PROFILE */
+.hero{padding:22px 0 8px}
+.hero-card{
+  display:grid;
+  grid-template-columns:220px 1fr;
+  gap:20px;
+  align-items:center;
+  padding:16px;
+  border-radius:var(--glass-radius);
+  background:var(--panel);
+  border:1px solid var(--glass-border);
+  box-shadow:0 6px 30px var(--glass-shadow);
+  backdrop-filter: blur(var(--glass-blur));
+}
+.hero-banner{width:220px;height:140px;object-fit:cover;border-radius:12px}
+.hero-info{padding:6px 0}
+.service-title{font-size:26px;margin:0 0 6px}
+.service-sub{margin:0;color:var(--muted)}
+.rating{display:flex;align-items:center;gap:10px;margin-top:8px}
+.rating .stars i{color:var(--accent)}
+.rating-text{color:var(--muted);font-weight:600}
+
+/* Actions */
+.hero-actions{margin-top:12px;display:flex;gap:10px}
+.btn-primary,.btn-ghost,.btn-outline{
+  text-decoration:none;display:inline-flex;align-items:center;justify-content:center;border-radius:10px;padding:10px 14px;font-weight:700;font-size:14px;
+}
+.btn-primary{
+  background:linear-gradient(90deg,var(--accent), #3ec6ff 60%);
+  color:#fff;border: none;box-shadow:0 8px 20px rgba(0,191,255,0.08);
+}
+.btn-ghost{background:transparent;border:1px solid rgba(255,255,255,0.06);color:var(--text)}
+.btn-ghost:hover{transform:translateY(-2px)}
+
+/* Section */
+.section{margin:28px 0}
+.section-title{font-size:20px;margin-bottom:12px;font-weight:700}
+
+/* PHOTO GRID */
+.photo-grid{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;
+}
+.photo-grid img{
+  width:100%;height:160px;object-fit:cover;border-radius:12px;border:1px solid var(--glass-border);box-shadow:0 8px 30px var(--glass-shadow);
+  cursor:pointer;transition:transform .18s ease,box-shadow .18s;
+}
+.photo-grid img:hover{transform:translateY(-6px);box-shadow:0 18px 40px rgba(2,6,23,0.35)}
+
+/* VIDEO GRID */
+.video-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.video-grid video{width:100%;height:200px;border-radius:12px;background:#000;border:1px solid var(--glass-border)}
+
+/* CARDS GRID (services) */
+.cards-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.service-card{padding:18px;border-radius:12px;background:var(--panel);border:1px solid var(--glass-border);box-shadow:0 6px 20px var(--glass-shadow)}
+.service-card h3{margin:0 0 6px}
+.price{font-weight:700;color:var(--accent);margin-bottom:6px}
+.muted{color:var(--muted);font-size:14px}
+
+/* REVIEWS */
+.reviews-list{display:grid;gap:12px;margin-bottom:14px}
+.review{padding:14px;border-radius:12px;background:var(--panel);border:1px solid var(--glass-border);box-shadow:0 6px 18px var(--glass-shadow)}
+.review .review-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.small-stars{color:var(--accent);letter-spacing:2px;font-weight:700}
+
+/* FORMS */
+.review-form,
+.booking-form{display:flex;flex-direction:column;gap:10px;padding:14px;border-radius:12px;background:var(--panel);border:1px solid var(--glass-border);box-shadow:0 8px 30px var(--glass-shadow)}
+.review-form input, .review-form select, .review-form textarea,
+.booking-form input, .booking-form select, .booking-form textarea{
+  padding:10px;border-radius:8px;border:1px solid rgba(100,110,120,0.08);background:transparent;color:var(--text);
+}
+.form-row{display:flex;gap:8px;align-items:center}
+.form-row .btn-ghost{background:transparent;border:1px solid rgba(255,255,255,0.06);padding:8px 12px}
+
+/* MAP */
+.map-frame iframe{width:100%;height:320px;border:0;border-radius:10px}
+
+/* LIGHTBOX */
+.lightbox{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(2,6,23,0.6);opacity:0;pointer-events:none;transition:opacity .18s}
+.lightbox.open{opacity:1;pointer-events:auto}
+.lightbox img{max-width:92%;max-height:86%;border-radius:10px;box-shadow:0 18px 40px rgba(0,0,0,0.6)}
+.lightbox-close{position:fixed;top:18px;right:18px;background:transparent;border:none;color:#fff;font-size:22px;padding:10px}
+
+/* Utilities */
+.hint{color:var(--muted);font-size:12px}
+.muted{color:var(--muted)}
+
+/* ---------------------------------------
+   FIXED MOBILE NAV (corrected)
+   --------------------------------------- */
+@media (max-width: 820px){
+
+  /* Hide desktop nav – prepare slide-in menu */
+  .nav-links{
+    display:flex;
+    flex-direction:column;
+    position:fixed;
+    top:0;
+    right:-100%;        /* hidden off-screen */
+    height:100vh;
+    width:280px;
+    padding:120px 18px;
+    background:rgba(20,20,20,0.45);
+    box-shadow:-10px 0 40px rgba(0,0,0,0.6);
+    backdrop-filter: blur(10px);
+    gap:18px;
+    transition:right .35s ease-in-out;
+  }
+
+  /* When active → slide in */
+  .nav-links.active{
+    right:0;
+  }
+
+  .hamburger{display:flex}
+  .container{padding:0 14px}
+}
+
+/* Responsive small */
+@media (max-width: 520px){
+  .hero-card{grid-template-columns:1fr;gap:12px}
+  .hero-banner{width:100%;height:180px;border-radius:10px}
+  .photo-grid img{height:120px}
+  .video-grid video{height:160px}
+  .cards-grid{grid-template-columns:repeat(2,1fr)}
+  .review-form,.booking-form{padding:12px}
+}
+@media (max-width: 380px){
+  .cards-grid{grid-template-columns:1fr}
+  .photo-grid img{height:100px}
+}
+
+/* small polish animations */
+button, a {transition:transform .12s ease, box-shadow .12s ease}
+button:active, a:active{transform:translateY(1px)}
